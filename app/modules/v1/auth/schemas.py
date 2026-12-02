@@ -1,18 +1,18 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr
+from pydantic import EmailStr
 
-from app.db.base import BaseOrmModel
+from app.db.schemas import ImmutableBaseModel, ORMBaseModel
 
 
-class UserRegister(BaseModel):
+class UserRegister(ImmutableBaseModel):
     email: EmailStr
     password: str
     confirm_password: str
 
 
-class UserResponse(BaseOrmModel):
+class UserResponse(ORMBaseModel):
     id: UUID
     email: EmailStr
     is_active: bool
@@ -20,26 +20,26 @@ class UserResponse(BaseOrmModel):
     updated_at: datetime
 
 
-class UserLogin(BaseModel):
+class UserLogin(ImmutableBaseModel):
     email: EmailStr
     password: str
 
 
-class UserLogout(BaseModel):
+class UserLogout(ImmutableBaseModel):
     refresh_token: str
 
 
-class TokenRefresh(BaseModel):
+class TokenRefresh(ImmutableBaseModel):
     refresh_token: str
 
 
-class TokenResponse(BaseModel):
+class TokenResponse(ImmutableBaseModel):
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
 
 
-class UserSessionResponse(BaseOrmModel):
+class UserSessionResponse(ORMBaseModel):
     id: UUID
     session_expires_at: datetime
     last_seen_at: datetime | None
@@ -47,5 +47,5 @@ class UserSessionResponse(BaseOrmModel):
     created_at: datetime
 
 
-class UserSessionListResponse(BaseModel):
+class UserSessionListResponse(ImmutableBaseModel):
     sessions: list[UserSessionResponse]

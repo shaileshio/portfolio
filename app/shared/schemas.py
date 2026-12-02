@@ -1,29 +1,24 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
+
+from app.db.schemas import ImmutableBaseModel
 
 
-class DetailResponse(BaseModel):
+class ResponseDetail(BaseModel):
     detail: str
 
 
-class PaginationParams(BaseModel):
+class PaginationParams(ImmutableBaseModel):
     limit: int = Field(default=10, ge=1, le=100)
     offset: int = Field(default=0, ge=0)
 
 
-class PaginationMeta(BaseModel):
-    model_config = ConfigDict(
-        frozen=True,
-        extra="forbid",
-    )
-
+class PaginationMeta(ImmutableBaseModel):
     total: int
     remaining: int
-
     has_more: bool
-
     next_offset: int | None
     previous_offset: int | None
 
 
-class PaginatedResponse(BaseModel):
+class ResponseMeta(BaseModel):
     pagination: PaginationMeta

@@ -19,7 +19,7 @@ from app.shared.request import (
     get_ip_address,
     get_user_agent,
 )
-from app.shared.schemas import DetailResponse
+from app.shared.schemas import ResponseDetail
 
 from .errors import (
     ConfirmPasswordNotMatchError,
@@ -193,7 +193,7 @@ class AuthService:
 
         return TokenResponse(access_token=access_token, refresh_token=refresh_token)
 
-    async def logout(self, request: Request, refresh_token: str) -> DetailResponse:
+    async def logout(self, request: Request, refresh_token: str) -> ResponseDetail:
 
         claims = self._token_manager.verify(refresh_token)
 
@@ -227,7 +227,7 @@ class AuthService:
 
             await self._session.commit()
 
-        return DetailResponse(detail="Logout successful")
+        return ResponseDetail(detail="Logout successful")
 
     async def list_active_sessions(self, user_id: UUID) -> list[UserSession]:
         return await self._user_session_repo.list_active_sessions(

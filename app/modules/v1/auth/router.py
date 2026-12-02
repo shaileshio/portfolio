@@ -5,7 +5,7 @@ from fastapi import APIRouter, Request
 
 from app.db.models.user import User
 from app.shared.depends import CurrentUserDep
-from app.shared.schemas import DetailResponse
+from app.shared.schemas import ResponseDetail
 
 from .depends import AuthServiceDep
 from .schemas import (
@@ -63,7 +63,7 @@ async def refresh(
 )
 async def logout(
     request: Request, data: UserLogout, service: AuthServiceDep
-) -> DetailResponse:
+) -> ResponseDetail:
     return await service.logout(request, data.refresh_token)
 
 

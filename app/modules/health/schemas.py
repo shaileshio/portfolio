@@ -1,17 +1,17 @@
 from typing import Literal
 
-from pydantic import BaseModel
+from app.db.schemas import ImmutableBaseModel
 
 
-class HealthResponse(BaseModel):
+class HealthResponse(ImmutableBaseModel):
     status: Literal["ok"]
 
 
-class HealthReadyResponse(BaseModel):
+class HealthReadyResponse(ImmutableBaseModel):
     status: Literal["ok"]
     database: Literal["connected"]
 
 
-class HealthReadyErrorResponse(BaseModel):
+class HealthReadyErrorResponse(ImmutableBaseModel):
     status: Literal["error"]
     database: Literal["disconnected"]
