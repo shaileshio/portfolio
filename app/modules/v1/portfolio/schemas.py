@@ -14,7 +14,6 @@ class PortfolioCreate(ImmutableBaseModel):
 
 class PortfolioResponse(ImmutableORMBaseModel):
     id: UUID
-    user_id: UUID
     name: str
     slug: str
     title: str
