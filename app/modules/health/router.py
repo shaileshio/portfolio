@@ -9,19 +9,13 @@ from .schemas import HealthReadyErrorResponse, HealthReadyResponse, HealthRespon
 router = APIRouter(prefix="/health", tags=["Health"])
 
 
-@router.get(
-    "/live",
-    summary="Check API health",
-    description="Returns the current health status of the API.",
-)
+@router.get("/live")
 async def liveness() -> HealthResponse:
     return HealthResponse(status="ok")
 
 
 @router.get(
     "/ready",
-    summary="Check API readiness",
-    description="Checks whether the API and its database are ready to serve requests.",
     responses={503: {"model": HealthReadyErrorResponse}},
 )
 async def readiness(session: AsyncSessionDep) -> HealthReadyResponse:

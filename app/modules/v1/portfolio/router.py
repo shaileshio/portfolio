@@ -2,6 +2,7 @@ from typing import Annotated, cast
 
 from fastapi import APIRouter, Query
 
+from app.db.models import Portfolio
 from app.shared.depends import CurrentUserDep
 from app.shared.schemas import MetaResponse, PaginationParams
 
@@ -11,15 +12,13 @@ from .schemas import PaginatedPortfolioResponse, PortfolioCreate, PortfolioRespo
 router = APIRouter(prefix="/portfolios", tags=["Portfolios"])
 
 
-@router.post("")
+@router.post("", response_model=PortfolioResponse)
 async def create_portfolio(
     user: CurrentUserDep,
     data: PortfolioCreate,
     service: PortfolioServiceDep,
-) -> PortfolioResponse:
-    portfolio = await service.create_portfolio(user, data)
-
-    return cast(PortfolioResponse, portfolio)
+) -> Portfolio:
+    return await service.create_portfolio(user, data)
 
 
 @router.get("")
