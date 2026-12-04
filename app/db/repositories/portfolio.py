@@ -1,6 +1,7 @@
+from typing import TypedDict, Unpack
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.shared.pagination import paginate
@@ -9,9 +10,30 @@ from app.shared.schemas import PaginationMeta
 from ..models import Portfolio
 
 
+class PortfolioData(TypedDict):
+    user_id: UUID
+    name: str
+    slug: str
+    title: str
+    description: str | None
+
+
 class PortfolioRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
+
+    async def slug_exits(self, slug: str) -> bool:
+        stmt = select(exists().where(Portfolio.slug == slug))
+
+        return bool(await self._session.scalar(stmt))
+
+    async def create(self, **data: Unpack[PortfolioData]) -> Portfolio:
+        portfolio = Portfolio(**data)
+
+        self._session.add(portfolio)
+        await self._session.flush()
+
+        return portfolio
 
     async def list(
         self, user_id: UUID, limit: int = 10, offset: int = 0

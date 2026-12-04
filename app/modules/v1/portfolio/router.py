@@ -6,15 +6,23 @@ from app.shared.depends import CurrentUserDep
 from app.shared.schemas import MetaResponse, PaginationParams
 
 from .depends import PortfolioServiceDep
-from .schemas import PaginatedPortfolioResponse, PortfolioResponse
+from .schemas import PaginatedPortfolioResponse, PortfolioCreate, PortfolioResponse
 
 router = APIRouter(prefix="/portfolios", tags=["Portfolios"])
 
 
-@router.get(
-    "/",
-    summary="List all portfolios",
-)
+@router.post("/")
+async def create_portfolio(
+    user: CurrentUserDep,
+    data: PortfolioCreate,
+    service: PortfolioServiceDep,
+) -> PortfolioResponse:
+    portfolio = await service.create_portfolio(user, data)
+
+    return cast(PortfolioResponse, portfolio)
+
+
+@router.get("/")
 async def list_portfolios(
     user: CurrentUserDep,
     service: PortfolioServiceDep,

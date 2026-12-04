@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.db.types import CreatedAt, UpdatedAt, UUID7PrimaryKey
+from app.db.utils import enum_values
 
 if TYPE_CHECKING:
     from ..portfolio import Portfolio
@@ -55,11 +56,16 @@ class BlogPost(Base, name="blog_posts"):
 
     status: Mapped[BlogPostStatus] = mapped_column(
         Enum(
-            enums=BlogPostStatus,
+            BlogPostStatus,
             name="blog_post_status",
+            native_enum=True,
+            validate_strings=True,
+            values_callable=enum_values,
         ),
-        default=BlogPostStatus.DRAFT,
+        index=True,
         nullable=False,
+        default=BlogPostStatus.DRAFT,
+        server_default=BlogPostStatus.DRAFT.value,
     )
 
     published_at: Mapped[datetime | None] = mapped_column(

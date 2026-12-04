@@ -3,6 +3,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import Portfolio, User
 from app.db.repositories import PortfolioRepository
 from app.shared.schemas import PaginationMeta
+from app.shared.utils import generate_slug, generate_suffix
+
+from .schemas import PortfolioCreate
 
 
 class PortfolioService:
@@ -13,6 +16,20 @@ class PortfolioService:
     ) -> None:
         self._session = session
         self._portfolio_repo = portfolio_repo
+
+    async def create_portfolio(self, user: User, data: PortfolioCreate) -> Portfolio:
+        slug = generate_slug(data.name.strip())
+
+        if await self._portfolio_repo.slug_exits(slug):
+            slug += "-" + generate_suffix(6)
+
+        portfolio = await self._portfolio_repo.create(
+            user_id=user.id, slug=slug, **data.model_dump()
+        )
+
+        await self._session.commit()
+
+        return portfolio
 
     async def list_portfolios(
         self, user: User, limit: int = 10, offset: int = 0

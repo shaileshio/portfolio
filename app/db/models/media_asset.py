@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 from app.db.types import UUID7PrimaryKey
+from app.db.utils import enum_values
 
 
 class MediaType(StrEnum):
@@ -30,9 +31,13 @@ class MediaAsset(Base, name="media_assets"):
 
     type: Mapped[MediaType] = mapped_column(
         Enum(
-            enums=MediaType,
+            MediaType,
             name="media_type",
+            native_enum=True,
+            validate_strings=True,
+            values_callable=enum_values,
         ),
+        index=True,
         nullable=False,
     )
 

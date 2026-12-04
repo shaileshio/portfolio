@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 from app.db.types import CreatedAt, UUID7PrimaryKey
+from app.db.utils import enum_values
 
 
 class ContactMessageStatus(StrEnum):
@@ -50,12 +51,16 @@ class ContactMessage(Base, name="contact_messages"):
 
     status: Mapped[ContactMessageStatus] = mapped_column(
         Enum(
-            enums=ContactMessageStatus,
+            ContactMessageStatus,
             name="contact_message_status",
+            native_enum=True,
+            validate_strings=True,
+            values_callable=enum_values,
         ),
-        default=ContactMessageStatus.NEW,
-        nullable=False,
         index=True,
+        nullable=False,
+        default=ContactMessageStatus.NEW,
+        server_default=ContactMessageStatus.NEW.value,
     )
 
     created_at: Mapped[CreatedAt]

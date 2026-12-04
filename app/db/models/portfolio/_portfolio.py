@@ -13,6 +13,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.db.types import CreatedAt, UpdatedAt, UUID7PrimaryKey
+from app.db.utils import enum_values
 
 if TYPE_CHECKING:
     from .. import (
@@ -48,7 +49,6 @@ class Portfolio(Base, name="portfolios"):
             column="users.id",
             ondelete="SET NULL",
         ),
-        unique=True,
         index=True,
     )
 
@@ -75,12 +75,16 @@ class Portfolio(Base, name="portfolios"):
 
     status: Mapped[PortfolioStatus] = mapped_column(
         Enum(
-            enums=PortfolioStatus,
+            PortfolioStatus,
             name="portfolio_status",
             native_enum=True,
+            validate_strings=True,
+            values_callable=enum_values,
         ),
-        default=PortfolioStatus.DRAFT,
+        index=True,
         nullable=False,
+        default=PortfolioStatus.DRAFT,
+        server_default=PortfolioStatus.DRAFT.value,
     )
 
     is_default: Mapped[bool] = mapped_column(

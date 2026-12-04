@@ -6,7 +6,14 @@ from app.db.schemas import ImmutableBaseModel, ImmutableORMBaseModel
 from app.shared.schemas import MetaResponse
 
 
+class PortfolioCreate(ImmutableBaseModel):
+    name: str
+    title: str
+    description: str | None
+
+
 class PortfolioResponse(ImmutableORMBaseModel):
+    id: UUID
     user_id: UUID
     name: str
     slug: str

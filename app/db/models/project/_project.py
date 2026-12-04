@@ -14,6 +14,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.db.types import CreatedAt, UpdatedAt, UUID7PrimaryKey
+from app.db.utils import enum_values
 
 if TYPE_CHECKING:
     from ..portfolio import Portfolio
@@ -107,11 +108,16 @@ class Project(Base, name="projects"):
 
     status: Mapped[ProjectStatus] = mapped_column(
         Enum(
-            enums=ProjectStatus,
+            ProjectStatus,
             name="project_status",
+            native_enum=True,
+            validate_strings=True,
+            values_callable=enum_values,
         ),
-        default=ProjectStatus.DRAFT,
+        index=True,
         nullable=False,
+        default=ProjectStatus.DRAFT,
+        server_default=ProjectStatus.DRAFT.value,
     )
 
     sort_order: Mapped[int] = mapped_column(
