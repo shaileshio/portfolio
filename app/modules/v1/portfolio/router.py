@@ -11,7 +11,7 @@ from .schemas import PaginatedPortfolioResponse, PortfolioCreate, PortfolioRespo
 router = APIRouter(prefix="/portfolios", tags=["Portfolios"])
 
 
-@router.post("/")
+@router.post("")
 async def create_portfolio(
     user: CurrentUserDep,
     data: PortfolioCreate,
@@ -22,7 +22,7 @@ async def create_portfolio(
     return cast(PortfolioResponse, portfolio)
 
 
-@router.get("/")
+@router.get("")
 async def list_portfolios(
     user: CurrentUserDep,
     service: PortfolioServiceDep,
