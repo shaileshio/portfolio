@@ -9,14 +9,9 @@ class FrozenBaseModel(BaseModel):
     model_config = ConfigDict(frozen=True)
 
 
-class EndpointMethodInfo(FrozenBaseModel):
-    summary: str | None = None
-    description: str | None = None
-
-
 class EndpointInfo(FrozenBaseModel):
     path: str
-    methods: dict[str, EndpointMethodInfo]
+    methods: dict[str, str]
 
 
 class APIInfoResponse(FrozenBaseModel):
@@ -42,7 +37,7 @@ def discover_endpoints(
         if path in exclude_paths:
             continue
 
-        methods: dict[str, EndpointMethodInfo] = {}
+        methods: dict[str, str] = {}
 
         for method, operation in path_item.items():
             normalized_method = method.upper()
@@ -50,10 +45,7 @@ def discover_endpoints(
             if normalized_method not in HTTP_METHODS:
                 continue
 
-            methods[normalized_method] = EndpointMethodInfo(
-                summary=operation.get("summary"),
-                description=operation.get("description"),
-            )
+            methods[normalized_method] = operation.get("summary")
 
         if not methods:
             continue
