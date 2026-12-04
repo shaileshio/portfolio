@@ -20,5 +20,5 @@ class PaginationMeta(ImmutableBaseModel):
     previous_offset: int | None
 
 
-class ResponseMeta(BaseModel):
+class MetaResponse(BaseModel):
     pagination: PaginationMeta

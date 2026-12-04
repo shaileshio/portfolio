@@ -1,4 +1,4 @@
-from .base import Base, BaseOrmModel
+from .base import Base
 from .models import *
 
-__all__: list[str] = ["Base", "BaseOrmModel"]
+__all__: list[str] = ["Base"]
