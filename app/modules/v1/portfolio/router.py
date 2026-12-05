@@ -1,4 +1,5 @@
 from typing import Annotated, cast
+from uuid import UUID
 
 from fastapi import APIRouter, Query
 
@@ -35,3 +36,10 @@ async def list_portfolios(
         portfolios=cast(list[PortfolioResponse], portfolios),
         meta=MetaResponse(pagination=pagination),
     )
+
+
+@router.get("/{id}", response_model=PortfolioResponse)
+async def get_portfolio_by_id(
+    user: CurrentUserDep, id: UUID, service: PortfolioServiceDep
+) -> Portfolio:
+    return await service.get_portfolio_by_id(id, user.id)

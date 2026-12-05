@@ -4,6 +4,7 @@ from uuid import UUID
 from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.db.models import User
 from app.shared.pagination import paginate
 from app.shared.schemas import PaginationMeta
 
@@ -21,6 +22,11 @@ class PortfolioData(TypedDict):
 class PortfolioRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
+
+    async def exits(self, id: UUID, user_id: UUID) -> bool:
+        stmt = select(exists()).where(Portfolio.id == id, User.id == user_id)
+
+        return bool(await self._session.scalar(stmt))
 
     async def slug_exits(self, slug: str) -> bool:
         stmt = select(exists().where(Portfolio.slug == slug))
@@ -49,3 +55,8 @@ class PortfolioRepository:
         )
 
         return items, pagination
+
+    async def get_by_id(self, id: UUID, user_id: UUID) -> Portfolio | None:
+        stmt = select(Portfolio).where(Portfolio.id == id, User.id == user_id)
+
+        return await self._session.scalar(stmt)
