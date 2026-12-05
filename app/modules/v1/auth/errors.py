@@ -36,12 +36,12 @@ class InvalidPasswordError(NotFoundError):
         super().__init__(detail, code=code, status=status)
 
 
-class EmailAlreadyExistError(ConflictError):
+class EmailAlreadyExistsError(ConflictError):
     def __init__(
         self,
-        detail: str = "Email already exist",
+        detail: str = "Email already exists",
         *,
-        code: str = "email_exist",
+        code: str = "email_exists",
         status: int = status.HTTP_409_CONFLICT,
     ) -> None:
         super().__init__(detail, code=code, status=status)

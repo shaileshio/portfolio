@@ -7,7 +7,7 @@ from app.db.repositories import PortfolioRepository
 from app.shared.schemas import PaginationMeta
 from app.shared.utils import generate_slug, generate_suffix
 
-from .errors import PortfolioNotFoundError
+from .errors import PortfolioAlreadyExistsError, PortfolioNotFoundError
 from .schemas import PortfolioCreate
 
 
@@ -21,9 +21,14 @@ class PortfolioService:
         self._portfolio_repo = portfolio_repo
 
     async def create_portfolio(self, user: User, data: PortfolioCreate) -> Portfolio:
+
+        # Check portfolio name is exist for a user scope or not
+        if await self._portfolio_repo.name_exists(user.id, data.name):
+            raise PortfolioAlreadyExistsError
+
         slug = generate_slug(data.name.strip())
 
-        if await self._portfolio_repo.slug_exits(slug):
+        if await self._portfolio_repo.slug_exists(slug):
             slug += "-" + generate_suffix(6)
 
         portfolio = await self._portfolio_repo.create(

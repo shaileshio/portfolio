@@ -13,6 +13,7 @@ from ..models import Portfolio
 
 class PortfolioData(TypedDict):
     user_id: UUID
+
     name: str
     slug: str
     title: str
@@ -23,12 +24,22 @@ class PortfolioRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    async def exits(self, id: UUID, user_id: UUID) -> bool:
-        stmt = select(exists()).where(Portfolio.id == id, User.id == user_id)
+    async def exists(self, id: UUID, user_id: UUID) -> bool:
+        stmt = select(exists().where(Portfolio.id == id, Portfolio.user_id == user_id))
 
         return bool(await self._session.scalar(stmt))
 
-    async def slug_exits(self, slug: str) -> bool:
+    async def name_exists(self, user_id: UUID, name: str) -> bool:
+        stmt = select(
+            exists().where(
+                Portfolio.user_id == user_id,
+                Portfolio.name == name,
+            )
+        )
+
+        return bool(await self._session.scalar(stmt))
+
+    async def slug_exists(self, slug: str) -> bool:
         stmt = select(exists().where(Portfolio.slug == slug))
 
         return bool(await self._session.scalar(stmt))

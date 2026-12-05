@@ -23,7 +23,7 @@ from app.shared.schemas import ResponseDetail
 
 from .errors import (
     ConfirmPasswordNotMatchError,
-    EmailAlreadyExistError,
+    EmailAlreadyExistsError,
     InvalidPasswordError,
     InvalidTokenError,
     SessionExpiredError,
@@ -61,7 +61,7 @@ class AuthService:
             raise ConfirmPasswordNotMatchError
 
         if await self._user_repo.email_exists(email):
-            raise EmailAlreadyExistError
+            raise EmailAlreadyExistsError
 
         user = await self._user_repo.create(email, self._hasher.hash(password))
 
