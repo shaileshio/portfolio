@@ -27,3 +27,12 @@ class PortfolioResponse(ImmutableORMBaseModel):
 class PaginatedPortfolioResponse(ImmutableBaseModel):
     portfolios: list[PortfolioResponse]
     meta: MetaResponse
+
+
+class PortfolioUpdate(ImmutableBaseModel):
+    name: str
+    slug: str
+    title: str
+    description: str | None
+    status: PortfolioStatus
+    is_default: bool

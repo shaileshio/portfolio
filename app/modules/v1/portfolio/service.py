@@ -8,7 +8,7 @@ from app.shared.schemas import PaginationMeta
 from app.shared.utils import generate_slug, generate_suffix
 
 from .errors import PortfolioAlreadyExistsError, PortfolioNotFoundError
-from .schemas import PortfolioCreate
+from .schemas import PortfolioCreate, PortfolioUpdate
 
 
 class PortfolioService:
@@ -51,3 +51,20 @@ class PortfolioService:
             raise PortfolioNotFoundError
 
         return portfolio
+
+    async def update_portfolio(
+        self, user: User, id: UUID, data: PortfolioUpdate
+    ) -> Portfolio:
+        portfolio = await self._portfolio_repo.get_by_id(id, user.id)
+
+        if not portfolio:
+            raise PortfolioNotFoundError
+
+        updated_portfolio = self._portfolio_repo.update_portfolio(
+            portfolio, **data.model_dump()
+        )
+
+        await self._session.commit()
+        await self._session.refresh(updated_portfolio)
+
+        return updated_portfolio

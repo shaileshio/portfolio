@@ -8,7 +8,12 @@ from app.shared.depends import CurrentUserDep
 from app.shared.schemas import MetaResponse, PaginationParams
 
 from .depends import PortfolioServiceDep
-from .schemas import PaginatedPortfolioResponse, PortfolioCreate, PortfolioResponse
+from .schemas import (
+    PaginatedPortfolioResponse,
+    PortfolioCreate,
+    PortfolioResponse,
+    PortfolioUpdate,
+)
 
 router = APIRouter(prefix="/portfolios", tags=["Portfolios"])
 
@@ -43,3 +48,10 @@ async def get_portfolio_by_id(
     user: CurrentUserDep, id: UUID, service: PortfolioServiceDep
 ) -> Portfolio:
     return await service.get_portfolio_by_id(id, user.id)
+
+
+@router.put("/{id}", response_model=PortfolioResponse)
+async def update_portfolio_by_id(
+    user: CurrentUserDep, id: UUID, data: PortfolioUpdate, service: PortfolioServiceDep
+) -> Portfolio:
+    return await service.update_portfolio(user, id, data)

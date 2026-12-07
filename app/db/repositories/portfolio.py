@@ -5,19 +5,29 @@ from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import User
+from app.db.models.portfolio._portfolio import PortfolioStatus
 from app.shared.pagination import paginate
 from app.shared.schemas import PaginationMeta
 
 from ..models import Portfolio
 
 
-class PortfolioData(TypedDict):
+class PortfolioCreateData(TypedDict):
     user_id: UUID
 
     name: str
     slug: str
     title: str
     description: str | None
+
+
+class PortfolioUpdateData(TypedDict):
+    name: str
+    slug: str
+    title: str
+    description: str | None
+    status: PortfolioStatus
+    is_default: bool
 
 
 class PortfolioRepository:
@@ -44,7 +54,7 @@ class PortfolioRepository:
 
         return bool(await self._session.scalar(stmt))
 
-    async def create(self, **data: Unpack[PortfolioData]) -> Portfolio:
+    async def create(self, **data: Unpack[PortfolioCreateData]) -> Portfolio:
         portfolio = Portfolio(**data)
 
         self._session.add(portfolio)
@@ -71,3 +81,13 @@ class PortfolioRepository:
         stmt = select(Portfolio).where(Portfolio.id == id, User.id == user_id)
 
         return await self._session.scalar(stmt)
+
+    def update_portfolio(
+        self, old: Portfolio, /, **data: Unpack[PortfolioUpdateData]
+    ) -> Portfolio:
+        for key, value in data.items():
+            setattr(old, key, value)
+
+        self._session.add(old)
+
+        return old
