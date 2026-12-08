@@ -11,7 +11,7 @@ from app.db.depends import AsyncSessionDep
 from app.db.models.user._user import User
 from app.db.repositories.user import UserRepository
 from app.db.repositories.user_session import UserSessionRepository
-from app.modules.v1.auth.errors import InvalidTokenError, TokenRevokedError
+from app.services.auth.errors import InvalidTokenError, TokenRevokedError
 
 type OAuth2PasswordBearerDep = Annotated[
     str,
