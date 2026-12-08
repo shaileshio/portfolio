@@ -19,7 +19,7 @@
   "editor.stickyScroll.enabled": true,
   "editor.linkedEditing": true,
   "editor.codeLens": true,
-  "editor.inlayHints.enabled": "on",
+  "editor.inlayHints.enabled": "offUnlessPressed",
   "editor.wordWrap": "off",
   "editor.tabSize": 4,
   "editor.detectIndentation": false,
@@ -110,7 +110,7 @@
   "python.analysis.completeFunctionParens": false,
   "python.analysis.inlayHints.callArgumentNames": "off",
   "python.analysis.inlayHints.functionReturnTypes": true,
-  "python.analysis.inlayHints.variableTypes": false,
+  "python.analysis.inlayHints.variableTypes": true,
 
   // ==========================================
   // Ruff
@@ -161,5 +161,7 @@
   },
   "[dockercompose]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+  },
+  "editor.inlayHints.padding": true,
+  "python.analysis.inlayHints.pytestParameters": true
 }

@@ -62,7 +62,7 @@ class PortfolioRepository:
 
         return portfolio
 
-    async def list(
+    async def get_all(
         self, user_id: UUID, limit: int = 10, offset: int = 0
     ) -> tuple[list[Portfolio], PaginationMeta]:
         stmt = (

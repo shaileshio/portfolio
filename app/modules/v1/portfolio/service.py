@@ -42,7 +42,7 @@ class PortfolioService:
     async def list_portfolios(
         self, user: User, limit: int = 10, offset: int = 0
     ) -> tuple[list[Portfolio], PaginationMeta]:
-        return await self._portfolio_repo.list(user.id, limit, offset)
+        return await self._portfolio_repo.get_all(user.id, limit, offset)
 
     async def get_portfolio_by_id(self, id: UUID, user_id: UUID) -> Portfolio:
         portfolio = await self._portfolio_repo.get_by_id(id, user_id)
