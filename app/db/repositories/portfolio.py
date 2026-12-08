@@ -34,8 +34,10 @@ class PortfolioRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    async def exists(self, id: UUID, user_id: UUID) -> bool:
-        stmt = select(exists().where(Portfolio.id == id, Portfolio.user_id == user_id))
+    async def exists(self, user_id: UUID, portfolio_id: UUID) -> bool:
+        stmt = select(
+            exists().where(Portfolio.user_id == user_id, Portfolio.id == portfolio_id)
+        )
 
         return bool(await self._session.scalar(stmt))
 
@@ -77,17 +79,21 @@ class PortfolioRepository:
 
         return items, pagination
 
-    async def get_by_id(self, id: UUID, user_id: UUID) -> Portfolio | None:
-        stmt = select(Portfolio).where(Portfolio.id == id, User.id == user_id)
+    async def get_by_id(self, user_id: UUID, portfolio_id: UUID) -> Portfolio | None:
+        stmt = select(Portfolio).where(User.id == user_id, Portfolio.id == portfolio_id)
 
         return await self._session.scalar(stmt)
 
     def update_portfolio(
-        self, old: Portfolio, /, **data: Unpack[PortfolioUpdateData]
+        self, portfolio: Portfolio, /, **data: Unpack[PortfolioUpdateData]
     ) -> Portfolio:
         for key, value in data.items():
-            setattr(old, key, value)
+            setattr(portfolio, key, value)
 
-        self._session.add(old)
+        self._session.add(portfolio)
 
-        return old
+        return portfolio
+
+    async def delete(self, portfolio: Portfolio) -> None:
+        await self._session.delete(portfolio)
+        await self._session.flush()

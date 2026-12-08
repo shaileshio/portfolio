@@ -1,7 +1,7 @@
 from typing import Annotated, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, status
 
 from app.db.models import Portfolio
 from app.shared.depends import CurrentUserDep
@@ -43,15 +43,30 @@ async def list_portfolios(
     )
 
 
-@router.get("/{id}", response_model=PortfolioResponse)
+@router.get("/{portfolio_id}", response_model=PortfolioResponse)
 async def get_portfolio_by_id(
-    user: CurrentUserDep, id: UUID, service: PortfolioServiceDep
+    user: CurrentUserDep, portfolio_id: UUID, service: PortfolioServiceDep
 ) -> Portfolio:
-    return await service.get_portfolio_by_id(id, user.id)
+    return await service.get_portfolio_by_id(user, portfolio_id)
 
 
-@router.put("/{id}", response_model=PortfolioResponse)
+@router.put("/{portfolio_id}", response_model=PortfolioResponse)
 async def update_portfolio_by_id(
-    user: CurrentUserDep, id: UUID, data: PortfolioUpdate, service: PortfolioServiceDep
+    user: CurrentUserDep,
+    portfolio_id: UUID,
+    data: PortfolioUpdate,
+    service: PortfolioServiceDep,
 ) -> Portfolio:
-    return await service.update_portfolio(user, id, data)
+    return await service.update_portfolio(user, portfolio_id, data)
+
+
+@router.delete(
+    "/{portfolio_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+async def delete_portfolio_by_id(
+    user: CurrentUserDep,
+    portfolio_id: UUID,
+    service: PortfolioServiceDep,
+) -> None:
+    return await service.delete_portfolio(user, portfolio_id)

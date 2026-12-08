@@ -163,5 +163,10 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "editor.inlayHints.padding": true,
-  "python.analysis.inlayHints.pytestParameters": true
+  "python.analysis.inlayHints.pytestParameters": true,
+  "js/ts.inlayHints.functionLikeReturnTypes.enabled": true,
+  "python.analysis.typeCheckingMode": "standard",
+  "python.analysis.typeEvaluation.enableReachabilityAnalysis": false,
+  "python.analysis.languageServerMode": "default",
+  "ty.inlayHints.callArgumentNames": false
 }

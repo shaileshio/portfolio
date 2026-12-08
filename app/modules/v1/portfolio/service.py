@@ -44,8 +44,8 @@ class PortfolioService:
     ) -> tuple[list[Portfolio], PaginationMeta]:
         return await self._portfolio_repo.get_all(user.id, limit, offset)
 
-    async def get_portfolio_by_id(self, id: UUID, user_id: UUID) -> Portfolio:
-        portfolio = await self._portfolio_repo.get_by_id(id, user_id)
+    async def get_portfolio_by_id(self, user: User, portfolio_id: UUID) -> Portfolio:
+        portfolio = await self._portfolio_repo.get_by_id(user.id, portfolio_id)
 
         if not portfolio:
             raise PortfolioNotFoundError
@@ -53,9 +53,9 @@ class PortfolioService:
         return portfolio
 
     async def update_portfolio(
-        self, user: User, id: UUID, data: PortfolioUpdate
+        self, user: User, portfolio_id: UUID, data: PortfolioUpdate
     ) -> Portfolio:
-        portfolio = await self._portfolio_repo.get_by_id(id, user.id)
+        portfolio = await self._portfolio_repo.get_by_id(user.id, portfolio_id)
 
         if not portfolio:
             raise PortfolioNotFoundError
@@ -68,3 +68,12 @@ class PortfolioService:
         await self._session.refresh(updated_portfolio)
 
         return updated_portfolio
+
+    async def delete_portfolio(self, user: User, portfolio_id: UUID) -> None:
+        portfolio = await self._portfolio_repo.get_by_id(user.id, portfolio_id)
+
+        if not portfolio:
+            raise PortfolioNotFoundError
+
+        await self._portfolio_repo.delete(portfolio)
+        await self._session.commit()
