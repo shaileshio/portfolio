@@ -4,11 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Request
 
 from app.db.models.user import User
-from app.shared.depends import CurrentUserDep
-from app.shared.schemas import ResponseDetail
-
-from .depends import AuthServiceDep
-from .schemas import (
+from app.services.auth.schemas import (
     TokenRefresh,
     TokenResponse,
     UserLogin,
@@ -18,6 +14,10 @@ from .schemas import (
     UserSessionListResponse,
     UserSessionResponse,
 )
+from app.shared.depends import CurrentUserDep
+from app.shared.schemas import ResponseDetail
+
+from .depends import AuthServiceDep
 
 router = APIRouter(prefix="/auth", tags=["Authencation"])
 

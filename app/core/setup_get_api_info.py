@@ -15,7 +15,6 @@ class EndpointInfo(FrozenBaseModel):
 
 
 class APIInfoResponse(FrozenBaseModel):
-    version: str
     name: str
     description: str | None = None
     endpoints: list[EndpointInfo]
@@ -73,7 +72,6 @@ def setup_get_api_info(app: FastAPI) -> None:
 
         return APIInfoResponse(
             name=app.title,
-            version=app.version,
             description=app.description,
             endpoints=endpoints,
         )

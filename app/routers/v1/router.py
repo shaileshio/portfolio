@@ -1,5 +1,3 @@
-# app/modules/v1/router.py
-
 from fastapi import APIRouter
 
 from .auth.router import router as auth_router

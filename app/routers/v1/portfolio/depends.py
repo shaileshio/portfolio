@@ -4,8 +4,7 @@ from fastapi import Depends
 
 from app.db.depends import AsyncSessionDep
 from app.db.repositories import PortfolioRepository
-
-from .service import PortfolioService
+from app.services.portfolio.service import PortfolioService
 
 
 def get_portfolio_service(session: AsyncSessionDep) -> PortfolioService:

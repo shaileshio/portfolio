@@ -4,16 +4,16 @@ from uuid import UUID
 from fastapi import APIRouter, Query, status
 
 from app.db.models import Portfolio
-from app.shared.depends import CurrentUserDep
-from app.shared.schemas import MetaResponse, PaginationParams
-
-from .depends import PortfolioServiceDep
-from .schemas import (
+from app.services.portfolio.schemas import (
     PaginatedPortfolioResponse,
     PortfolioCreate,
     PortfolioResponse,
     PortfolioUpdate,
 )
+from app.shared.depends import CurrentUserDep
+from app.shared.schemas import MetaResponse, PaginationParams
+
+from .depends import PortfolioServiceDep
 
 router = APIRouter(prefix="/portfolios", tags=["Portfolios"])
 

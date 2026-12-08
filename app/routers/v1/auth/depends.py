@@ -5,8 +5,7 @@ from fastapi import Depends
 from app.db.depends import AsyncSessionDep
 from app.db.repositories.user import UserRepository
 from app.db.repositories.user_session import UserSessionRepository
-
-from .service import AuthService
+from app.services.auth.service import AuthService
 
 
 def get_auth_service(session: AsyncSessionDep) -> AuthService:

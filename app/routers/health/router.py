@@ -3,8 +3,11 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.depends import AsyncSessionDep
-
-from .schemas import HealthReadyErrorResponse, HealthReadyResponse, HealthResponse
+from app.services.helth.schemas import (
+    HealthReadyErrorResponse,
+    HealthReadyResponse,
+    HealthResponse,
+)
 
 router = APIRouter(prefix="/health", tags=["Health"])
 
