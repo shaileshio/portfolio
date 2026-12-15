@@ -1,28 +1,9 @@
-from argparse import ArgumentParser, Namespace
 from functools import lru_cache
+from os import environ
 
 from cryptography.fernet import Fernet
 from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
-# ===================================================
-# Getting env and encoding of file using command args
-# ===================================================
-
-
-def parse_args() -> Namespace:
-    parser = ArgumentParser()
-
-    parser.add_argument("--env-file", type=str, default=None)
-    parser.add_argument("--env-file-encoding", type=str, default="utf-8")
-
-    args, _ = parser.parse_known_args()
-
-    return args
-
-
-ARGS = parse_args()
-
 
 # =====================================================
 # Defining pydantic models for categories base settings
@@ -68,8 +49,8 @@ class AuthConfig(BaseModel):
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=ARGS.env_file,
-        env_file_encoding=ARGS.env_file_encoding,
+        env_file=environ.get("EnvFile", None),
+        env_file_encoding="utf-8",
         case_sensitive=False,
         env_nested_delimiter="__",
         extra="ignore",
