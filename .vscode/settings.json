@@ -166,5 +166,6 @@
   "python.analysis.inlayHints.pytestParameters": true,
   "js/ts.inlayHints.functionLikeReturnTypes.enabled": true,
   "python.analysis.languageServerMode": "default",
-  "ty.inlayHints.callArgumentNames": false
+  "ty.inlayHints.callArgumentNames": false,
+  "commentTranslate.targetLanguage": "en"
 }

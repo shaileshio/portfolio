@@ -15,10 +15,6 @@ settings: Settings = get_settings()
 
 DATABASE_URL = settings.database.get_url()
 
-if settings.app.env == "test":
-    DATABASE_URL = settings.database.get_test_url()  # type: ignore
-
-
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config

@@ -7,13 +7,14 @@ from app.core.middlewares import setup_middlewares
 from app.core.setup_get_api_info import setup_get_api_info
 from app.routers.router import router
 
-configure_logging()
-
 settings = get_settings()
 
 title = settings.app.title
 description = settings.app.description
-debug = settings.app.env != "production"
+debug = settings.app.debug
+
+
+configure_logging()
 
 
 def create_app() -> FastAPI:

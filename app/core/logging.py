@@ -5,7 +5,7 @@ from typing import Any, Literal
 from app.core.config import get_settings
 
 settings = get_settings()
-debug = settings.app.env != "production"
+debug = settings.app.debug
 
 
 LOG_LEVEL: Literal["DEBUG", "INFO"] = "DEBUG" if debug else "INFO"

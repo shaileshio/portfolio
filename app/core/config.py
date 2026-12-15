@@ -1,15 +1,38 @@
+from argparse import ArgumentParser, Namespace
 from functools import lru_cache
-from typing import Literal
 
 from cryptography.fernet import Fernet
 from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# ===================================================
+# Getting env and encoding of file using command args
+# ===================================================
+
+
+def parse_args() -> Namespace:
+    parser = ArgumentParser()
+
+    parser.add_argument("--env-file", type=str, default=None)
+    parser.add_argument("--env-file-encoding", type=str, default="utf-8")
+
+    args, _ = parser.parse_known_args()
+
+    return args
+
+
+ARGS = parse_args()
+
+
+# =====================================================
+# Defining pydantic models for categories base settings
+# =====================================================
+
 
 class AppConfig(BaseModel):
     title: str = "Portfolio"
     description: str = "Software Engineering Portfolio"
-    env: Literal["testing", "development", "production"] = "production"
+    debug: bool = False
 
 
 class CorsConfig(BaseModel):
@@ -21,19 +44,12 @@ class CorsConfig(BaseModel):
 
 class DatabaseConfig(BaseModel):
     url: str | None = None
-    test_url: str | None = None
 
     def get_url(self) -> str:
         if self.url is None:
             raise RuntimeError("Database URL is not configured.")
 
         return self.url
-
-    def get_test_url(self) -> str:
-        if self.test_url is None:
-            raise RuntimeError("Test database URL is not configured.")
-
-        return self.test_url
 
 
 class AuthConfig(BaseModel):
@@ -45,10 +61,15 @@ class AuthConfig(BaseModel):
     session_lifetime: float = 60 * 720
 
 
+# =====================================
+# Defining main pydantic settings model
+# =====================================
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
+        env_file=ARGS.env_file,
+        env_file_encoding=ARGS.env_file_encoding,
         case_sensitive=False,
         env_nested_delimiter="__",
         extra="ignore",
@@ -58,6 +79,11 @@ class Settings(BaseSettings):
     cors: CorsConfig = Field(default_factory=CorsConfig)
     database: DatabaseConfig = Field(default_factory=DatabaseConfig)
     auth: AuthConfig = Field(default_factory=AuthConfig)
+
+
+# =======================================================
+# Defining a utility function to return settings instance
+# =======================================================
 
 
 @lru_cache

@@ -8,6 +8,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# ================================================================
+# Installing pre dependencies that responsible to run this project
+# ================================================================
+
 RUN pip install --no-cache-dir uv \
     && addgroup --system fastapi \
     && adduser --system --ingroup fastapi \
@@ -15,14 +19,22 @@ RUN pip install --no-cache-dir uv \
 
 COPY pyproject.toml uv.lock ./
 
-# Production dependencies only; install the project separately.
+
+# ===================================================================
+# Installing production dependencies only for target base environment
+# ===================================================================
+
 RUN uv sync --frozen --no-dev --no-install-project
 
 COPY --chown=fastapi:fastapi app/ ./app/
 COPY --chown=fastapi:fastapi alembic.ini ./
 
-# Development target: includes development dependency groups.
-FROM base AS development
+
+# =======================================================
+# Development target with including dev dependency groups
+# =======================================================
+
+FROM base AS dev
 
 RUN uv sync --frozen --no-install-project
 
@@ -33,8 +45,27 @@ EXPOSE 8000
 CMD ["uv", "run", "--no-sync", "uvicorn", "app.main:app", \
      "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
-# Production target.
-FROM base AS production
+
+# =======================================================
+# Test target with including dev dependency groups
+# =======================================================
+
+FROM base AS test
+
+RUN uv sync --frozen --no-install-project
+
+USER fastapi
+
+EXPOSE 8000
+
+CMD ["uv", "run", "--no-sync", "pytest", "tests"]
+
+
+# =======================================================
+# Production target with including dev dependency groups
+# =======================================================
+
+FROM base AS prod
 
 USER fastapi
 
